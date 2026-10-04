@@ -1,24 +1,22 @@
-import { ph } from "@/lib/placeholder";
-
 /**
  * Global identity. Everything personal lives here — replace the placeholder
  * name, contact details and socials with the real ones.
  */
 export const site = {
-  name: "Arsa Mahendra",
-  firstName: "tabix",
-  lastName: "",
-  monogram: "AM",
+  name: "Rodlyta Ittabi' Ulya",
+  firstName: "Rodlyta",
+  lastName: "Ittabi' Ulya",
+  monogram: "RI",
   role: "UI/UX Designer & Painter",
   tagline: "Interface design × monochromatic paint",
   description:
-    "Portfolio of Arsa Mahendra — a UI/UX designer who builds calm, precise digital products, and a painter who drags cold wax and titanium white across raw linen.",
+    "Portfolio of Rodlyta Ittabi' Ulya — a UI/UX designer who builds calm, precise digital products, and a painter who drags cold wax and titanium white across raw linen.",
   url: "https://example.com",
 
   heroTitle: ["Grid", "&", "Gesture"],
   heroIntro:
     "Calm, precise interfaces by day. Thick, weathered monochrome paintings by night. Two disciplines — one obsessive hand.",
-  heroImage: ph("arsa-hero-impasto", 2400, 1500),
+  heroImage: "/hero/hero1.jpg",
 
   location: {
     city: "Bandung",
@@ -34,24 +32,24 @@ export const site = {
     label: "Open for projects & commissions — 2027",
   },
 
-  email: "studio@arsamahendra.com",
+  email: "studio@rodlyta.com",
   resume: { label: "2019–2026 Folio (PDF)", href: "#" },
 
   socials: [
     {
       label: "Instagram",
-      handle: "@arsa.paints",
+      handle: "@rodlyta.paints",
       href: "https://instagram.com",
     },
     {
       label: "Dribbble",
-      handle: "/arsamahendra",
+      handle: "/rodlyta",
       href: "https://dribbble.com",
     },
-    { label: "Behance", handle: "/arsamahendra", href: "https://behance.net" },
+    { label: "Behance", handle: "/rodlyta", href: "https://behance.net" },
     {
       label: "LinkedIn",
-      handle: "/in/arsamahendra",
+      handle: "/in/rodlyta",
       href: "https://linkedin.com",
     },
   ],
