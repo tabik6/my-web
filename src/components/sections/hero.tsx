@@ -13,7 +13,7 @@ import {
 import { useAtmosphere } from "@/components/providers/atmosphere";
 import { EASE_OUT_EXPO } from "@/components/ui/reveal";
 import { FrameTag, LiveDot } from "@/components/ui/tilt-frame";
-import { site } from "@/content/site";
+import { site } from "@/data/content";
 import { useFinePointer } from "@/lib/hooks";
 
 // Character offset of each title word, so the letters stagger as one line.
@@ -132,7 +132,7 @@ export function Hero() {
             {site.location.coords}
           </p>
           <p className="eyebrow hidden text-right text-[10px] leading-relaxed text-ash-400 sm:block">
-            Tactile interfaces / monochrome weather
+            Oil, cold wax & raw linen
             <br />
             <span className="text-ash-500">Portfolio · Vol. 2026</span>
           </p>

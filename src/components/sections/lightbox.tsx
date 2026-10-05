@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useScrollLock } from "@/components/providers/atmosphere";
 import { LiveDot } from "@/components/ui/tilt-frame";
-import type { Painting } from "@/content/paintings";
-import { site } from "@/content/site";
+import { PaintingArtwork } from "@/components/sections/painting-artwork";
+import type { Painting } from "@/data/content";
+import { site } from "@/data/content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -16,7 +16,7 @@ export function Lightbox({
   onClose,
   onIndexChange,
 }: {
-  paintings: Painting[];
+  paintings: (Painting & { imageAvailable: boolean })[];
   index: number | null;
   onClose: () => void;
   onIndexChange: (index: number) => void;
@@ -79,19 +79,13 @@ export function Lightbox({
               <AnimatePresence mode="wait">
                 <motion.div
                   key={painting.id}
-                  className="relative h-full w-full"
+                  className="relative flex h-full w-full items-center justify-center"
                   initial={{ opacity: 0, scale: 0.96, filter: "blur(8px)" }}
                   animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
                   exit={{ opacity: 0, scale: 1.02, filter: "blur(8px)" }}
                   transition={{ duration: 0.6, ease: EASE }}
                 >
-                  <Image
-                    src={painting.image}
-                    alt={`${painting.title}, ${painting.year} — ${painting.medium}`}
-                    fill
-                    sizes="(min-width: 1024px) 70vw, 100vw"
-                    className="object-contain grayscale"
-                  />
+                  <PaintingArtwork painting={painting} className="h-full max-h-[72vh] w-full" />
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -111,8 +105,8 @@ export function Lightbox({
                   <dl className="mt-8 border-t border-line">
                     {[
                       ["Year", painting.year],
-                      ["Medium", painting.medium],
                       ["Dimensions", painting.dimensions],
+                      ["Medium", painting.medium],
                     ].map(([label, value]) => (
                       <div key={label} className="grid grid-cols-[100px_1fr] gap-4 border-b border-line py-3">
                         <dt className="eyebrow pt-0.5 text-[9px] text-ash-500">{label}</dt>
@@ -135,7 +129,7 @@ export function Lightbox({
                   href={`mailto:${site.email}?subject=${encodeURIComponent(`Enquiry — ${painting.title} (${painting.catalog})`)}`}
                   className="flex items-center justify-between border border-line-strong px-5 py-4 text-sm text-bone-100 transition-colors hover:border-bone-100 hover:bg-bone-100 hover:text-ink-950"
                 >
-                  Enquire about this work <span aria-hidden>→</span>
+                  Inquire about this work <span aria-hidden>→</span>
                 </a>
                 <div className="flex items-center justify-between">
                   <button

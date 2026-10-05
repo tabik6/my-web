@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, animate, motion } from "motion/react";
 import { useAtmosphere } from "@/components/providers/atmosphere";
-import { site } from "@/content/site";
+import { site } from "@/data/content";
 
 const EASE_CURTAIN = [0.76, 0, 0.24, 1] as const;
 

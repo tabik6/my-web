@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { animate, useInView } from "motion/react";
-import type { Metric } from "@/content/projects";
+import type { Metric } from "@/data/content";
 
 function format(value: number, decimals = 0) {
   return value.toLocaleString("en-US", {

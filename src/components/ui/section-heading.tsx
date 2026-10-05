@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Reveal, SplitText } from "./reveal";
 
-/** "(02) — Paintings" eyebrow, a big serif title and optional right-hand meta. */
+/** Numbered eyebrow, a large serif title and optional right-hand meta. */
 export function SectionHeading({
   index,
   eyebrow,

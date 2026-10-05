@@ -15,7 +15,7 @@ import {
   useScrollLock,
 } from "@/components/providers/atmosphere";
 import { LiveDot } from "@/components/ui/tilt-frame";
-import { navLinks, site } from "@/content/site";
+import { navLinks, site } from "@/data/content";
 import { useClock } from "@/lib/hooks";
 import { cn } from "@/lib/cn";
 
@@ -89,9 +89,7 @@ export function Nav() {
             </span>
             <span className="hidden h-6 w-px bg-line-strong sm:block" />
             <span className="hidden font-serif text-xs italic leading-tight text-ash-400 sm:block">
-              Design &amp;
-              <br />
-              Paint Studio
+              Painter
             </span>
           </Link>
 
@@ -127,7 +125,7 @@ export function Nav() {
           <div className="flex items-center gap-5">
             <div className="hidden text-right md:block">
               <p className="eyebrow text-[9px] text-ash-500">
-                {site.location.city} ·{" "}
+                {site.location.region} ·{" "}
                 <span className="tabular-nums text-ash-300">{time}</span>
               </p>
               {site.availability.open && (
@@ -215,7 +213,7 @@ export function Nav() {
               animate={{ opacity: 1, transition: { delay: 0.5 } }}
               exit={{ opacity: 0 }}
             >
-              {site.socials.map((social) => (
+              {site.socials.filter((social) => social.href).map((social) => (
                 <a
                   key={social.label}
                   href={social.href}

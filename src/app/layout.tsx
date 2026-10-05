@@ -9,7 +9,7 @@ import { AtmosphereProvider } from "@/components/providers/atmosphere";
 import { Cursor } from "@/components/ui/cursor";
 import { Grain } from "@/components/ui/grain";
 import { RakingLight } from "@/components/ui/raking-light";
-import { site } from "@/content/site";
+import { site } from "@/data/content";
 
 const display = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -36,15 +36,17 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} — ${site.role}`,
-    template: `%s — ${site.name}`,
-  },
+  title: `${site.name} — Painter`,
   description: site.description,
   openGraph: {
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} — Painter`,
     description: site.description,
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — Painter`,
+    description: site.description,
   },
 };
 

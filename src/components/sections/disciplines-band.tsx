@@ -1,5 +1,5 @@
 import { Marquee } from "@/components/ui/marquee";
-import { disciplines } from "@/content/site";
+import { disciplines } from "@/data/content";
 
 function Star() {
   return (

@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { chronology, type ChronologyItem } from "@/content/practice";
+import { chronology, type ChronologyItem } from "@/data/content";
 import { cn } from "@/lib/cn";
 
-const filters = ["All", "Design", "Painting", "Award"] as const;
+const filters = ["All", "Exhibition", "Residency", "Award"] as const;
 type Filter = (typeof filters)[number];
 
 export function Chronology() {
@@ -17,7 +17,7 @@ export function Chronology() {
   return (
     <section id="chronology" className="relative gutter py-28 md:py-40">
       <SectionHeading
-        index="04"
+        index="03"
         eyebrow="Chronology"
         title="Studios, walls & residencies"
         aside={
@@ -76,9 +76,10 @@ function Row({ item }: { item: ChronologyItem }) {
         <span
           className={cn(
             "eyebrow inline-flex items-center gap-2 border px-2 py-1 text-[9px]",
-            item.kind === "Design" && "border-line-strong text-ash-300",
-            item.kind === "Painting" && "border-bone-200/30 text-bone-200",
+            item.kind === "Exhibition" && "border-bone-200/30 text-bone-200",
+            item.kind === "Residency" && "border-line-strong text-ash-300",
             item.kind === "Award" && "border-signal/40 text-signal",
+            item.kind === "Commission" && "border-line-strong text-ash-300",
           )}
         >
           {item.kind}
