@@ -107,16 +107,6 @@
   text-wrap: balance;
 }
 
-.hero-artwork {
-  object-fit: cover;
-}
-
-@media (min-aspect-ratio: 4 / 3) {
-  .hero-artwork {
-    object-fit: contain;
-  }
-}
-
 /* ------------------------------------------------------------------ */
 /*  Base                                                               */
 /* ------------------------------------------------------------------ */

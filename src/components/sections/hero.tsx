@@ -80,14 +80,20 @@ export function Hero() {
     >
       {/* Painting */}
       <div className="absolute inset-0">
-        <Image
-          src={site.heroImage}
-          alt=""
-          fill
-          preload
-          sizes="(min-aspect-ratio: 4/3) 85vw, 100vw"
-          className="hero-artwork opacity-55 brightness-75 contrast-125 grayscale"
-        />
+        <motion.div
+          className="absolute -inset-[2%]"
+          animate={{ scale: [1, 1.025, 1] }}
+          transition={{ duration: 40, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src={site.heroImage}
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover opacity-55 brightness-75 contrast-125 grayscale"
+          />
+        </motion.div>
 
         {/* Raking light reveals the surface texture */}
         <motion.div
