@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, animate, motion } from "motion/react";
 import { useAtmosphere } from "@/components/providers/atmosphere";
+import { atmosphereStore } from "@/lib/atmosphere-store";
 import { site } from "@/data/content";
 
 const EASE_CURTAIN = [0.76, 0, 0.24, 1] as const;
@@ -12,24 +13,24 @@ const EASE_CURTAIN = [0.76, 0, 0.24, 1] as const;
  * name surfaces, then the whole panel lifts like a curtain.
  */
 export function Preloader() {
-  const { introDone, mode, set } = useAtmosphere();
+  const { introDone } = useAtmosphere();
   const counter = useRef<HTMLSpanElement>(null);
   const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (introDone) return;
     const controls = animate(0, 100, {
-      duration: mode === "still" ? 0.5 : 2.1,
+      duration: 2.1,
       ease: [0.65, 0, 0.35, 1],
       delay: 0.2,
       onUpdate: (value) => {
         if (counter.current) counter.current.textContent = String(Math.round(value)).padStart(3, "0");
         if (bar.current) bar.current.style.transform = `scaleX(${value / 100})`;
       },
-      onComplete: () => set({ introDone: true }),
+      onComplete: () => atmosphereStore.setIntroDone(true),
     });
     return () => controls.stop();
-  }, [introDone, mode, set]);
+  }, [introDone]);
 
   const letters = site.name.split("");
 
@@ -45,8 +46,7 @@ export function Preloader() {
           initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
           transition={{ duration: 1.15, ease: EASE_CURTAIN }}
         >
-          <div className="flex items-start justify-between">
-            <p className="eyebrow text-ash-400">{site.tagline}</p>
+          <div className="flex items-start justify-end">
             <p className="eyebrow hidden text-ash-500 sm:block">{site.location.coords}</p>
           </div>
 

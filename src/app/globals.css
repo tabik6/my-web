@@ -107,6 +107,16 @@
   text-wrap: balance;
 }
 
+.hero-artwork {
+  object-fit: cover;
+}
+
+@media (min-aspect-ratio: 4 / 3) {
+  .hero-artwork {
+    object-fit: contain;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /*  Base                                                               */
 /* ------------------------------------------------------------------ */
@@ -192,12 +202,4 @@ html.has-custom-cursor * {
 
 html[data-motion="storm"] .grain {
   animation-duration: 2.4s;
-}
-
-html[data-motion="still"] .grain {
-  animation: none;
-}
-
-html[data-motion="still"] .motion-safe-only {
-  animation: none !important;
 }

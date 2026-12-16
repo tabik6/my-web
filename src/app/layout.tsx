@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-import { Dock } from "@/components/layout/dock";
 import { Nav } from "@/components/layout/nav";
 import { Preloader } from "@/components/layout/preloader";
 import { AtmosphereProvider } from "@/components/providers/atmosphere";
@@ -59,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-motion="drift"
+      data-motion="storm"
       className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable}`}
     >
       <body className="min-h-full bg-ink-950">
@@ -76,7 +75,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Preloader />
           <Nav />
           <main id="main">{children}</main>
-          <Dock />
           <RakingLight />
           <Grain />
           <Cursor />

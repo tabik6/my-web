@@ -1,12 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useId, useSyncExternalStore, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import { ReactLenis, useLenis } from "lenis/react";
-import { atmosphereStore, type MotionMode } from "@/lib/atmosphere-store";
-import { createDrone, type Drone } from "@/lib/drone";
-
-const INTENSITY: Record<MotionMode, number> = { still: 0, drift: 1, storm: 1.8 };
+import { atmosphereStore } from "@/lib/atmosphere-store";
 
 export function useAtmosphere() {
   const state = useSyncExternalStore(
@@ -14,7 +11,7 @@ export function useAtmosphere() {
     atmosphereStore.getSnapshot,
     atmosphereStore.getServerSnapshot,
   );
-  return { ...state, intensity: INTENSITY[state.mode], set: atmosphereStore.set };
+  return { ...state, light: true, intensity: 1.8 };
 }
 
 const scrollLocks = new Set<string>();
@@ -44,45 +41,20 @@ function IntroScrollLock() {
   return null;
 }
 
-function AmbientSound() {
-  const { sound } = useAtmosphere();
-  const drone = useRef<Drone | null>(null);
-
-  useEffect(() => {
-    if (sound) {
-      drone.current ??= createDrone();
-      drone.current?.fadeIn();
-    } else {
-      drone.current?.fadeOut();
-    }
-  }, [sound]);
-
-  useEffect(() => () => drone.current?.dispose(), []);
-
-  return null;
-}
-
 export function AtmosphereProvider({ children }: { children: ReactNode }) {
-  const { mode } = useAtmosphere();
-
-  useEffect(() => {
-    document.documentElement.dataset.motion = mode;
-  }, [mode]);
-
   return (
-    <MotionConfig reducedMotion={mode === "still" ? "always" : "never"}>
+    <MotionConfig reducedMotion="user">
       <ReactLenis
         root
         options={{
           autoRaf: true,
-          lerp: mode === "storm" ? 0.075 : 0.1,
-          smoothWheel: mode !== "still",
+          lerp: 0.075,
+          smoothWheel: true,
           anchors: { offset: -72 },
           stopInertiaOnNavigate: true,
         }}
       >
         <IntroScrollLock />
-        <AmbientSound />
         {children}
       </ReactLenis>
     </MotionConfig>

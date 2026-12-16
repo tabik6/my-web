@@ -49,25 +49,21 @@ function TitleWord({ word, start, play }: { word: string; start: number; play: b
 }
 
 export function Hero() {
-  const { introDone, light, intensity } = useAtmosphere();
+  const { introDone, light } = useAtmosphere();
   const fine = useFinePointer();
   const ref = useRef<HTMLElement>(null);
 
-  // Scroll: the painting sinks and swells, the text lifts away.
+  // Scroll: the text lifts away.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.28]);
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "45%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
 
-  // Pointer: raking light + a hint of depth on the painting.
+  // Pointer: the light follows the cursor across the painting.
   const px = useMotionValue(50);
   const py = useMotionValue(42);
   const sx = useSpring(px, { stiffness: 60, damping: 20 });
   const sy = useSpring(py, { stiffness: 60, damping: 20 });
   const beam = useMotionTemplate`radial-gradient(34% 46% at ${sx}% ${sy}%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.08) 45%, transparent 75%)`;
-  const shiftX = useTransform(sx, [0, 100], [14 * intensity, -14 * intensity]);
-  const shiftY = useTransform(sy, [0, 100], [10 * intensity, -10 * intensity]);
 
   return (
     <section
@@ -83,23 +79,15 @@ export function Hero() {
       }}
     >
       {/* Painting */}
-      <motion.div className="absolute inset-0" style={{ y: bgY, scale: bgScale }}>
-        <motion.div className="absolute -inset-[4%]" style={{ x: shiftX, y: shiftY }}>
-          <motion.div
-            className="absolute inset-0"
-            animate={intensity ? { scale: [1, 1.06, 1], rotate: [0, 0.6, 0] } : { scale: 1, rotate: 0 }}
-            transition={{ duration: 28 / Math.max(intensity, 0.5), repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Image
-              src={site.heroImage}
-              alt=""
-              fill
-              preload
-              sizes="100vw"
-              className="object-cover opacity-55 brightness-75 contrast-125 grayscale"
-            />
-          </motion.div>
-        </motion.div>
+      <div className="absolute inset-0">
+        <Image
+          src={site.heroImage}
+          alt=""
+          fill
+          preload
+          sizes="(min-aspect-ratio: 4/3) 85vw, 100vw"
+          className="hero-artwork opacity-55 brightness-75 contrast-125 grayscale"
+        />
 
         {/* Raking light reveals the surface texture */}
         <motion.div
@@ -109,7 +97,7 @@ export function Hero() {
           animate={{ opacity: light && fine ? 1 : 0.35 }}
           transition={{ duration: 0.8 }}
         />
-      </motion.div>
+      </div>
 
       {/* Atmosphere: vignette + fades into the page */}
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_40%,transparent_30%,rgb(6_7_9/0.85)_100%)]" />
@@ -127,28 +115,17 @@ export function Hero() {
           animate={introDone ? { opacity: 1 } : undefined}
           transition={{ duration: 1.2, delay: 1.1 }}
         >
-          <p className="eyebrow flex items-center gap-2 text-[10px] text-ash-400">
+          <p className="eyebrow flex items-center gap-2 text-[10px] text-ash-400"          >
             <span className="h-1 w-1 rounded-full bg-ash-300" />
             {site.location.coords}
           </p>
           <p className="eyebrow hidden text-right text-[10px] leading-relaxed text-ash-400 sm:block">
-            Oil, cold wax & raw linen
-            <br />
             <span className="text-ash-500">Portfolio · Vol. 2026</span>
           </p>
         </motion.div>
 
         {/* Title block */}
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <motion.p
-            className="eyebrow mb-8 text-[9px] tracking-[0.24em] text-ash-300 sm:text-[10px] sm:tracking-[0.42em] md:text-[11px]"
-            initial={{ opacity: 0, filter: "blur(10px)" }}
-            animate={introDone ? { opacity: 1, filter: "blur(0px)" } : undefined}
-            transition={{ duration: 1.8, ease: EASE_OUT_EXPO, delay: 0.2 }}
-          >
-            {site.tagline}
-          </motion.p>
-
           <h1
             aria-label={site.heroTitle.join(" ")}
             className="font-display text-[clamp(3.6rem,13.5vw,12.5rem)] font-light leading-[0.9] tracking-[0.02em] text-bone-50"
@@ -167,7 +144,7 @@ export function Hero() {
             animate={introDone ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 1.2, ease: EASE_OUT_EXPO, delay: 1.05 }}
           >
-            <span className="text-bone-100">{site.name}</span> — {site.role}. {site.heroIntro}
+            <span className="text-bone-100">{site.name}</span> — {site.role}.
           </motion.p>
 
           <motion.div

@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { Magnetic } from "@/components/ui/magnetic";
-import { Reveal, SplitText, EASE_OUT_EXPO } from "@/components/ui/reveal";
+import { Reveal, EASE_OUT_EXPO } from "@/components/ui/reveal";
 import { LiveDot } from "@/components/ui/tilt-frame";
 import { site } from "@/data/content";
 import { useClock } from "@/lib/hooks";
@@ -37,7 +36,7 @@ function CopyEmail() {
   );
 }
 
-export function Contact({ catalogueAvailable }: { catalogueAvailable: boolean }) {
+export function Contact() {
   const lenis = useLenis();
   const time = useClock(site.location.timeZone);
 
@@ -45,41 +44,10 @@ export function Contact({ catalogueAvailable }: { catalogueAvailable: boolean })
     <section id="contact" className="relative overflow-hidden bg-ink-950 pt-28 md:pt-40">
       <div className="gutter">
         <Reveal>
-          <p className="eyebrow text-ash-400">(04) — Correspondence</p>
+          <p className="eyebrow text-ash-400">(02) — Contact</p>
         </Reveal>
 
-        <div className="mt-8 flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <SplitText
-              as="h2"
-              text="Enter the Studio."
-              className="font-serif text-[clamp(3.2rem,9vw,8.5rem)] leading-[0.95] tracking-[-0.03em] text-bone-50"
-            />
-            <Reveal delay={0.2}>
-              <p className="mt-8 max-w-md text-sm leading-relaxed text-ash-300 md:text-[15px]">
-                For painting commissions, studio visits, exhibition loans and collector inquiries. Expect a reply within two
-                working days.
-              </p>
-            </Reveal>
-          </div>
-
-          <Reveal delay={0.3}>
-            <Magnetic strength={0.4}>
-              <a
-                href={`mailto:${site.email}?subject=${encodeURIComponent("Painting inquiry")}`}
-                className="group relative flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border border-line-strong md:h-52 md:w-52"
-              >
-                <span className="absolute inset-0 translate-y-full rounded-full bg-bone-100 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0" />
-                <span className="relative flex flex-col items-center gap-2 text-center transition-colors duration-500 group-hover:text-ink-950">
-                  <span className="font-serif text-2xl italic">Inquire about a work</span>
-                  <span className="text-lg transition-transform duration-500 group-hover:translate-x-1">→</span>
-                </span>
-              </a>
-            </Magnetic>
-          </Reveal>
-        </div>
-
-        <div className="mt-20 grid gap-10 border-y border-line py-10 md:grid-cols-3">
+        <div className="mt-12 grid gap-10 border-y border-line py-10 md:grid-cols-2">
           <Reveal>
             <p className="eyebrow mb-4 text-[9px] text-ash-500">Direct channel</p>
             <CopyEmail />
@@ -91,30 +59,30 @@ export function Contact({ catalogueAvailable }: { catalogueAvailable: boolean })
           </Reveal>
           {site.socials.some((social) => social.href) && (
             <Reveal delay={0.08}>
-              <p className="eyebrow mb-4 text-[9px] text-ash-500">Elsewhere</p>
+              <p className="eyebrow mb-4 text-[9px] text-ash-500">Instagram</p>
               <ul className="space-y-2">
                 {site.socials.filter((social) => social.href).map((social) => (
                   <li key={social.label}>
-                    <a href={social.href} target="_blank" rel="noreferrer" className="group flex items-baseline justify-between gap-4 text-sm">
-                      <span className="text-bone-100">{social.label}</span>
-                      <span className="flex-1 border-b border-dotted border-line-strong" />
-                      <span className="text-ash-400 transition-colors group-hover:text-bone-50">{social.handle} ↗</span>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${social.label} ${social.handle} (opens in a new tab)`}
+                      className="group inline-flex items-center gap-3 text-sm text-ash-400 transition-colors hover:text-bone-50"
+                    >
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+                        <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.5" />
+                        <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.5" />
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                      </svg>
+                      <span>{social.handle}</span>
+                      <span aria-hidden="true">↗</span>
                     </a>
                   </li>
                 ))}
               </ul>
             </Reveal>
           )}
-          {catalogueAvailable && <Reveal delay={0.16}>
-            <p className="eyebrow mb-4 text-[9px] text-ash-500">Catalogue & CV</p>
-            <a href={site.catalogue.href} className="group inline-flex items-center gap-3 text-[15px] text-bone-100">
-              {site.catalogue.label}
-              <span className="transition-transform duration-500 group-hover:translate-y-0.5">↓</span>
-            </a>
-            <p className="mt-3 text-xs text-ash-400">
-              Based in {site.location.region}, {site.location.country} · working worldwide
-            </p>
-          </Reveal>}
         </div>
 
         <div className="flex flex-col gap-4 py-8 pb-32 md:flex-row md:items-center md:justify-between md:pb-28">
