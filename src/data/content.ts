@@ -21,9 +21,15 @@ export const site = {
   url: "https://my-web-livid-iota.vercel.app",
   heroTitle: ["Landscape", "as", "a", "Space", "of", "Possibility"],
   heroImage: "/hero/hero1.jpg",
+  instagram: {
+    handle: "@tabix_x",
+    href: "https://www.instagram.com/tabix_x/",
+  },
 } as const;
 
 export const navLinks = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/work", label: "Selected Works" },
+  { href: "/contact", label: "Contact" },
 ] as const;
