@@ -16,7 +16,7 @@ export function PaintingArtwork({
     <div className={`relative h-full w-full ${className ?? ""}`}>
       <Image
         src={artwork.image}
-        alt={`${artwork.title}, ${artwork.year}`}
+        alt={artwork.year ? `${artwork.title}, ${artwork.year}` : artwork.title}
         fill
         sizes="(min-width: 768px) 30vw, 80vw"
         onLoad={(event) => {

@@ -1,16 +1,18 @@
-import { Contact } from "@/components/sections/contact";
 import { Hero } from "@/components/sections/hero";
-import { PaintingsGallery } from "@/components/sections/paintings-gallery";
-import { getArtworks } from "@/data/artworks";
+import { HomeClosing } from "@/components/sections/home-closing";
+import { HomeHighlights } from "@/components/sections/home-highlights";
+import { HomeIntroduction } from "@/components/sections/home-introduction";
+import { getHomeHighlights } from "@/data/artworks";
 
 export default function Home() {
-  const artworks = getArtworks();
+  const highlights = getHomeHighlights();
 
   return (
     <>
       <Hero />
-      <PaintingsGallery artworks={artworks} />
-      <Contact />
+      <HomeIntroduction />
+      <HomeHighlights artworks={highlights} />
+      <HomeClosing />
     </>
   );
 }

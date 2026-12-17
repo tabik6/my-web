@@ -46,19 +46,9 @@ export function Preloader() {
           initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
           transition={{ duration: 1.15, ease: EASE_CURTAIN }}
         >
-          <div className="flex items-start justify-end">
-            <p className="eyebrow hidden text-ash-500 sm:block">{site.location.coords}</p>
-          </div>
+          <div />
 
           <div className="flex flex-col items-center text-center">
-            <motion.p
-              className="eyebrow mb-6 text-ash-500"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.3 }}
-            >
-              Index — 2026
-            </motion.p>
             <h1 aria-label={site.name} className="font-display text-[clamp(2.6rem,8vw,7rem)] font-light leading-none tracking-[0.04em] text-bone-50">
               {letters.map((letter, i) => (
                 <span key={i} className="inline-block overflow-hidden align-bottom" aria-hidden>
@@ -73,14 +63,6 @@ export function Preloader() {
                 </span>
               ))}
             </h1>
-            <motion.p
-              className="mt-5 font-serif text-lg italic text-ash-300"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.9 }}
-            >
-              {site.role}
-            </motion.p>
           </div>
 
           <div>
@@ -91,7 +73,6 @@ export function Preloader() {
               >
                 000
               </span>
-              <span className="eyebrow pb-2 text-ash-500">Preparing the studio</span>
             </div>
             <div className="mt-6 h-px w-full bg-line">
               <div ref={bar} className="h-full w-full origin-left scale-x-0 bg-bone-100" />

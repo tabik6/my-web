@@ -2,18 +2,16 @@
 
 import { useRef, useState } from "react";
 import { Reveal, SplitText } from "@/components/ui/reveal";
-import { FrameTag, TiltFrame } from "@/components/ui/tilt-frame";
+import { TiltFrame } from "@/components/ui/tilt-frame";
 import type { Artwork } from "@/data/content";
 import { PaintingArtwork } from "./painting-artwork";
 import { Lightbox } from "./lightbox";
 
 function ArtworkCard({
   artwork,
-  index,
   onOpen,
 }: {
   artwork: Artwork;
-  index: number;
   onOpen: () => void;
 }) {
   const [imageAspectRatio, setImageAspectRatio] = useState(4 / 3);
@@ -22,11 +20,10 @@ function ArtworkCard({
     <button
       type="button"
       onClick={onOpen}
-      data-cursor="Enlarge"
       className="group block w-fit shrink-0 snap-start text-left"
       aria-label={`Open ${artwork.title}, ${artwork.year}`}
     >
-      <TiltFrame max={3} topLeft={<FrameTag>{artwork.year}</FrameTag>} bottomRight={<FrameTag>{String(index + 1).padStart(2, "0")}</FrameTag>}>
+      <TiltFrame max={3}>
         <div
           className="h-[min(38vh,420px)] bg-ink-900"
           style={{ width: `calc(min(38vh, 420px) * ${imageAspectRatio})` }}
@@ -40,7 +37,9 @@ function ArtworkCard({
         </div>
       </TiltFrame>
       <div className="mt-4">
-        <p className="font-serif text-xl text-bone-100 transition-colors group-hover:text-bone-50">{artwork.title}</p>
+        <p className="font-serif text-xl text-bone-100 transition-colors group-hover:text-bone-50">
+          {artwork.title}, {artwork.year}
+        </p>
       </div>
     </button>
   );
@@ -71,11 +70,10 @@ function ArtworkYear({
   return (
     <section aria-labelledby={`artwork-year-${year}`}>
       <Reveal className="flex items-baseline justify-between gap-4 border-b border-line pb-4">
-        <h3 id={`artwork-year-${year}`} className="eyebrow text-sm text-bone-100">
+        <h2 id={`artwork-year-${year}`} className="eyebrow text-sm text-bone-100">
           {year}
-        </h3>
+        </h2>
         <div className="flex items-center gap-4">
-          <p className="eyebrow hidden text-[9px] text-ash-500 sm:block">Browse artworks</p>
           <div className="flex gap-2">
             <button
               type="button"
@@ -110,7 +108,7 @@ function ArtworkYear({
 
           return (
             <Reveal key={artwork.id} className="w-fit shrink-0 snap-start">
-              <ArtworkCard artwork={artwork} index={index} onOpen={() => onOpen(index)} />
+              <ArtworkCard artwork={artwork} onOpen={() => onOpen(index)} />
             </Reveal>
           );
         })}
@@ -130,15 +128,14 @@ export function PaintingsGallery({ artworks }: { artworks: Artwork[] }) {
   return (
     <section id="work" className="relative bg-ink-900 py-28 md:py-40">
       <header className="gutter">
-        <Reveal>
-          <p className="eyebrow mb-5 text-ash-400">(01) — Work</p>
-        </Reveal>
         <SplitText
-          as="h2"
-          text="Artwork"
+          as="h1"
+          text="Selected Works"
           className="font-serif text-[clamp(2.4rem,5.2vw,4.6rem)] leading-[1.02] tracking-[-0.02em] text-bone-50"
         />
-        <p className="eyebrow mt-5 text-[9px] text-ash-400">{artworks.length} works</p>
+        <p className="mt-5 max-w-xl text-sm leading-relaxed text-ash-400 md:text-base">
+          Explorations of landscape, from the recognisable to the abstract.
+        </p>
       </header>
 
       <div className="gutter mt-16 space-y-20 md:mt-24 md:space-y-28">

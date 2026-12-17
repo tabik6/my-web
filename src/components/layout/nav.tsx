@@ -1,56 +1,33 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   motion,
   useMotionValueEvent,
   useScroll,
 } from "motion/react";
-import { useLenis } from "lenis/react";
 import {
   useAtmosphere,
   useScrollLock,
 } from "@/components/providers/atmosphere";
-import { LiveDot } from "@/components/ui/tilt-frame";
 import { navLinks, site } from "@/data/content";
-import { useClock } from "@/lib/hooks";
 import { cn } from "@/lib/cn";
 
 export function Nav() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
   const { introDone } = useAtmosphere();
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const time = useClock(site.location.timeZone);
-  const lenis = useLenis();
-
   useScrollLock(open);
-
-  // On the home page, glide to the section instead of jumping. The menu
-  // closes first so its scroll lock is released before the glide starts.
-  const goTo = (id: string) => (event: MouseEvent<HTMLAnchorElement>) => {
-    setOpen(false);
-    if (!isHome || !lenis) return;
-    event.preventDefault();
-    window.setTimeout(() => {
-      lenis.scrollTo(`#${id}`, { offset: -72, duration: 1.6 });
-      history.replaceState(null, "", `#${id}`);
-    }, 60);
-  };
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
     setHidden(latest > previous && latest > 240);
     setScrolled(latest > 40);
   });
-
-  const hrefFor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 
   return (
     <>
@@ -87,24 +64,17 @@ export function Nav() {
                 </>
               )}
             </span>
-            <span className="hidden h-6 w-px bg-line-strong sm:block" />
-            <span className="hidden font-serif text-xs italic leading-tight text-ash-400 sm:block">
-              Painter
-            </span>
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-8">
               {navLinks.map((link) => (
-                <li key={link.id}>
+                <li key={link.href}>
                   <Link
-                    href={hrefFor(link.id)}
-                    onClick={goTo(link.id)}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
                     className="group eyebrow flex items-start gap-1.5 text-[10px] text-ash-300 transition-colors hover:text-bone-50"
                   >
-                    <span className="text-[8px] text-ash-500 transition-colors group-hover:text-signal">
-                      {link.index}
-                    </span>
                     <span className="relative overflow-hidden">
                       <span className="block transition-transform duration-500 ease-out group-hover:-translate-y-full">
                         {link.label}
@@ -122,18 +92,7 @@ export function Nav() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-5">
-            <div className="hidden text-right md:block">
-              <p className="eyebrow text-[9px] text-ash-500">
-                {site.location.region} ·{" "}
-                <span className="tabular-nums text-ash-300">{time}</span>
-              </p>
-              {site.availability.open && (
-                <p className="eyebrow mt-0.5 flex items-center justify-end gap-2 text-[9px] text-signal">
-                  <LiveDot /> Available
-                </p>
-              )}
-            </div>
+          <div className="flex items-center">
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -177,7 +136,7 @@ export function Nav() {
               <ul className="flex flex-col gap-2">
                 {navLinks.map((link, i) => (
                   <li
-                    key={link.id}
+                    key={link.href}
                     className="overflow-hidden border-b border-line"
                   >
                     <motion.div
@@ -191,13 +150,10 @@ export function Nav() {
                       }}
                     >
                       <Link
-                        href={hrefFor(link.id)}
-                        onClick={goTo(link.id)}
+                        href={link.href}
+                        onClick={() => setOpen(false)}
                         className="flex items-baseline gap-4 py-3"
                       >
-                        <span className="eyebrow text-[10px] text-ash-500">
-                          {link.index}
-                        </span>
                         <span className="font-serif text-5xl text-bone-50">
                           {link.label}
                         </span>
@@ -207,24 +163,6 @@ export function Nav() {
                 ))}
               </ul>
             </nav>
-            <motion.div
-              className="flex flex-wrap gap-x-6 gap-y-2"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1, transition: { delay: 0.5 } }}
-              exit={{ opacity: 0 }}
-            >
-              {site.socials.filter((social) => social.href).map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="eyebrow text-ash-300"
-                >
-                  {social.label} ↗
-                </a>
-              ))}
-            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

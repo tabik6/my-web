@@ -12,7 +12,7 @@ import {
 } from "motion/react";
 import { useAtmosphere } from "@/components/providers/atmosphere";
 import { EASE_OUT_EXPO } from "@/components/ui/reveal";
-import { FrameTag, LiveDot } from "@/components/ui/tilt-frame";
+import { ViewWorksLink } from "@/components/ui/view-works-link";
 import { site } from "@/data/content";
 import { useFinePointer } from "@/lib/hooks";
 
@@ -78,7 +78,6 @@ export function Hero() {
         py.set(((event.clientY - rect.top) / rect.height) * 100);
       }}
     >
-      {/* Painting */}
       <div className="absolute inset-0">
         <div className="hero-background-drift absolute -inset-[4%]">
           <Image
@@ -91,7 +90,6 @@ export function Hero() {
           />
         </div>
 
-        {/* Raking light reveals the surface texture */}
         <motion.div
           aria-hidden
           className="absolute inset-0 mix-blend-overlay"
@@ -101,7 +99,6 @@ export function Hero() {
         />
       </div>
 
-      {/* Atmosphere: vignette + fades into the page */}
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_40%,transparent_30%,rgb(6_7_9/0.85)_100%)]" />
       <div aria-hidden className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-ink-950/90 to-transparent" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-ink-950 via-ink-950/70 to-transparent" />
@@ -110,27 +107,10 @@ export function Hero() {
         className="relative z-10 flex h-full flex-col gutter pt-24 pb-10"
         style={{ y: contentY, opacity: contentOpacity }}
       >
-        {/* Meta row */}
-        <motion.div
-          className="flex items-start justify-between gap-6"
-          initial={{ opacity: 0 }}
-          animate={introDone ? { opacity: 1 } : undefined}
-          transition={{ duration: 1.2, delay: 1.1 }}
-        >
-          <p className="eyebrow flex items-center gap-2 text-[10px] text-ash-400"          >
-            <span className="h-1 w-1 rounded-full bg-ash-300" />
-            {site.location.coords}
-          </p>
-          <p className="eyebrow hidden text-right text-[10px] leading-relaxed text-ash-400 sm:block">
-            <span className="text-ash-500">Portfolio · Vol. 2026</span>
-          </p>
-        </motion.div>
-
-        {/* Title block */}
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           <h1
             aria-label={site.heroTitle.join(" ")}
-            className="font-display text-[clamp(3.6rem,13.5vw,12.5rem)] font-light leading-[0.9] tracking-[0.02em] text-bone-50"
+            className="max-w-[13ch] font-display text-[clamp(3rem,9.5vw,8.5rem)] font-light leading-[0.96] tracking-[0.01em] text-bone-50"
           >
             {site.heroTitle.map((word, w) => (
               <span key={w}>
@@ -146,40 +126,18 @@ export function Hero() {
             animate={introDone ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 1.2, ease: EASE_OUT_EXPO, delay: 1.05 }}
           >
-            <span className="text-bone-100">{site.name}</span> — {site.role}.
+            {site.description}
           </motion.p>
 
           <motion.div
-            className="mt-9 flex flex-wrap items-center justify-center gap-3"
+            className="mt-9"
             initial={{ opacity: 0, y: 16 }}
             animate={introDone ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 1.2, ease: EASE_OUT_EXPO, delay: 1.25 }}
           >
-            <FrameTag className="bg-ink-950/50">
-              {fine ? "Move your cursor to rake the light" : "Scroll slowly — it's made of layers"}
-            </FrameTag>
-            {site.availability.open && (
-              <FrameTag className="border-signal/30 bg-signal/5 text-signal">
-                <LiveDot />
-                {site.availability.label}
-              </FrameTag>
-            )}
+            <ViewWorksLink />
           </motion.div>
         </div>
-
-        {/* Scroll cue */}
-        <motion.a
-          href="#work"
-          className="mx-auto flex flex-col items-center gap-4"
-          initial={{ opacity: 0 }}
-          animate={introDone ? { opacity: 1 } : undefined}
-          transition={{ duration: 1, delay: 1.7 }}
-        >
-          <span className="eyebrow text-[9px] text-ash-400">Descend into the work</span>
-          <span className="relative h-12 w-px overflow-hidden bg-line">
-            <span className="motion-safe-only absolute inset-0 bg-bone-100 animate-scroll-line" />
-          </span>
-        </motion.a>
       </motion.div>
     </section>
   );

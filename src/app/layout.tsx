@@ -5,6 +5,7 @@ import "./globals.css";
 import { Nav } from "@/components/layout/nav";
 import { Preloader } from "@/components/layout/preloader";
 import { AtmosphereProvider } from "@/components/providers/atmosphere";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { Cursor } from "@/components/ui/cursor";
 import { Grain } from "@/components/ui/grain";
 import { RakingLight } from "@/components/ui/raking-light";
@@ -35,16 +36,16 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name} — Painter`,
+  title: `${site.name} — Landscape as a Space of Possibility`,
   description: site.description,
   openGraph: {
-    title: `${site.name} — Painter`,
+    title: `${site.name} — Landscape as a Space of Possibility`,
     description: site.description,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Painter`,
+    title: `${site.name} — Landscape as a Space of Possibility`,
     description: site.description,
   },
 };
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Preloader />
           <Nav />
           <main id="main">{children}</main>
+          <SiteFooter />
           <RakingLight />
           <Grain />
           <Cursor />

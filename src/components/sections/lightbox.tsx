@@ -58,10 +58,6 @@ export function Lightbox({
           data-lenis-prevent
         >
           <div className="gutter flex h-[72px] shrink-0 items-center justify-between border-b border-line">
-            <p className="eyebrow text-[10px] text-ash-400">
-              Artwork · <span className="tabular-nums text-bone-100">{String(index + 1).padStart(2, "0")}</span> /{" "}
-              {String(artworks.length).padStart(2, "0")}
-            </p>
             <button
               ref={closeRef}
               type="button"
@@ -110,7 +106,6 @@ export function Lightbox({
                 >
                   ← Previous
                 </button>
-                <span className="eyebrow text-[9px] text-ash-500">← → keys</span>
                 <button
                   type="button"
                   onClick={() => onIndexChange((index + 1) % artworks.length)}
