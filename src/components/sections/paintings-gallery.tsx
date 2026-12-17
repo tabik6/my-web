@@ -138,7 +138,7 @@ export function PaintingsGallery({ artworks }: { artworks: Artwork[] }) {
         </p>
       </header>
 
-      <div className="gutter mt-16 space-y-20 md:mt-24 md:space-y-28">
+      <div className="gutter mt-20 space-y-24 md:mt-28 md:space-y-32">
         {years.map((year) => (
           <ArtworkYear
             key={year}

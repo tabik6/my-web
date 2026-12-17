@@ -26,7 +26,7 @@ export default function ContactPage() {
         </Reveal>
       </header>
 
-      <div className="mx-auto mt-16 grid max-w-5xl gap-10 border-y border-line py-8 sm:grid-cols-2 md:mt-24">
+      <div className="mx-auto mt-20 grid max-w-5xl gap-12 border-y border-line py-10 sm:grid-cols-2 md:mt-28">
         <Reveal>
           <p className="eyebrow mb-3 text-[10px] text-ash-500">Instagram</p>
           <a

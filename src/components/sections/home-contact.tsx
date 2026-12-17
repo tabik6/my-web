@@ -5,9 +5,9 @@ export function HomeContact() {
   return (
     <section
       aria-labelledby="home-contact-heading"
-      className="bg-ink-950 px-6 pb-16 md:px-12 md:pb-20"
+      className="bg-ink-950 px-6 pb-24 md:px-12 md:pb-32"
     >
-      <Reveal className="mx-auto max-w-4xl border-t border-line pt-10 text-center md:pt-12">
+      <Reveal className="mx-auto max-w-4xl border-t border-line pt-12 text-center md:pt-16">
         <h2 id="home-contact-heading" className="eyebrow text-[10px] text-ash-500">
           Contact
         </h2>

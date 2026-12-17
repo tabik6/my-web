@@ -15,7 +15,7 @@ export default function AboutPage() {
             About the Practice
           </h1>
         </Reveal>
-        <div className="mt-12 grid gap-6 border-t border-line pt-8 text-base leading-relaxed text-ash-300 md:mt-16 md:grid-cols-2 md:gap-12 md:text-lg">
+        <div className="mt-16 grid gap-8 border-t border-line pt-10 text-base leading-relaxed text-ash-300 md:mt-20 md:grid-cols-2 md:gap-12 md:text-lg">
           <Reveal>
             <p>
               Sky, horizon, distance and depth offer a point of departure. From
@@ -34,8 +34,8 @@ export default function AboutPage() {
         </div>
       </header>
 
-      <div className="mx-auto mt-24 max-w-5xl space-y-20 md:mt-36 md:space-y-28">
-        <section className="grid gap-6 border-t border-line pt-8 md:grid-cols-[1fr_2fr] md:gap-12">
+      <div className="mx-auto mt-28 max-w-5xl space-y-24 md:mt-40 md:space-y-32">
+        <section className="grid gap-8 border-t border-line pt-10 md:grid-cols-[1fr_2fr] md:gap-12">
           <Reveal>
             <h2 className="font-serif text-3xl text-bone-50 md:text-4xl">Process</h2>
           </Reveal>
@@ -50,7 +50,7 @@ export default function AboutPage() {
           </Reveal>
         </section>
 
-        <section className="grid gap-6 border-t border-line pt-8 md:grid-cols-[1fr_2fr] md:gap-12">
+        <section className="grid gap-8 border-t border-line pt-10 md:grid-cols-[1fr_2fr] md:gap-12">
           <Reveal>
             <h2 className="font-serif text-3xl text-bone-50 md:text-4xl">
               Gesture and Movement
@@ -68,7 +68,7 @@ export default function AboutPage() {
         </section>
       </div>
 
-      <Reveal className="mx-auto mt-24 max-w-5xl border-t border-line pt-8 md:mt-36">
+      <Reveal className="mx-auto mt-28 max-w-5xl border-t border-line pt-10 md:mt-40">
         <p className="max-w-4xl font-serif text-[clamp(1.6rem,3.5vw,2.7rem)] leading-[1.3] text-bone-50">
           There is no single style to repeat. Continuity lies in ways of seeing
           and choosing, and in asking how far a landscape can be transformed.

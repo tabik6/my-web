@@ -2,7 +2,7 @@ import { Reveal } from "@/components/ui/reveal";
 
 export function HomeIntroduction() {
   return (
-    <section className="bg-ink-950 px-6 py-16 md:px-12 md:py-24">
+    <section className="bg-ink-950 px-6 py-24 md:px-12 md:py-32">
       <Reveal className="mx-auto max-w-4xl text-center">
         <p className="font-serif text-[clamp(1.7rem,4vw,3.2rem)] leading-[1.25] tracking-[-0.02em] text-bone-50">
           Here,{" "}

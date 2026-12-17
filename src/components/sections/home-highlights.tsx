@@ -44,10 +44,10 @@ export function HomeHighlights({ artworks }: { artworks: Artwork[] }) {
   return (
     <section
       aria-labelledby="home-highlights-heading"
-      className="bg-ink-900 py-16 md:py-24"
+      className="bg-ink-900 py-24 md:py-32"
     >
       <div className="gutter">
-        <div className="mb-8 flex flex-col gap-5 border-b border-line pb-7 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-10 flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between md:mb-12">
           <Reveal>
             <h2
               id="home-highlights-heading"
@@ -59,7 +59,7 @@ export function HomeHighlights({ artworks }: { artworks: Artwork[] }) {
           <ViewWorksLink />
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:gap-10">
           {artworks.map((artwork) => (
             <HighlightCard key={artwork.id} artwork={artwork} />
           ))}
